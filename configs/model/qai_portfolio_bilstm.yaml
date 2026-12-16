@@ -1,0 +1,7 @@
+_target_: src.models.qai_portfolio_bilstm.QaiPortfolioBiLSTMModel
+input_dim: auto
+hidden_dim: 36
+num_layers: 3
+dropout: 0.15
+sequence_length: auto
+max_weight: null

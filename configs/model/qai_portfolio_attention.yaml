@@ -1,0 +1,8 @@
+_target_: src.models.qai_portfolio_attention.QaiPortfolioAttentionModel
+input_dim: auto
+hidden_dim: 76
+num_heads: 4
+num_layers: 1
+dropout: 0.15
+sequence_length: auto
+max_weight: null

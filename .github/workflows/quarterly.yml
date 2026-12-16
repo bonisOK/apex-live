@@ -1,0 +1,106 @@
+name: Quarterly update, retrain and predict
+on:
+  schedule:
+    - cron: "0 6 3 1,4,7,10 *"   # 3 Jan/Apr/Jul/Oct, 06:00 UTC (13:00 Bangkok)
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: Retrain even if this quarter's models exist
+        type: boolean
+        default: false
+      force_trade:
+        description: Paper-trade even if it already traded this quarter
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: apex
+  cancel-in-progress: false
+env:
+  FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+  SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      need_training: ${{ steps.prep.outputs.need_training }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: scripts/state.sh pull
+      - id: prep
+        run: python scripts/apex_live.py prepare ${{ inputs.retrain && '--retrain' || '' }}
+      - run: scripts/state.sh push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-data
+          retention-days: 2
+          path: |
+            data/live_krn
+            data/live_status.json
+            data/raw/free/us-shareprices-daily.csv
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: log-prepare, path: logs_apex_live.log, retention-days: 7 }
+
+  train:
+    needs: prepare
+    if: needs.prepare.outputs.need_training == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with: { name: live-data, path: . }
+      - run: python scripts/apex_live.py train --part ${{ matrix.part }}/5 ${{ inputs.retrain && '--force' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models-${{ matrix.part }}
+          retention-days: 2
+          path: models_live_krn
+          include-hidden-files: true
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: log-train-${{ matrix.part }}, path: logs_apex_live.log, retention-days: 7 }
+
+  predict:
+    needs: [prepare, train]
+    if: ${{ always() && needs.prepare.result == 'success' && (needs.train.result == 'success' || needs.train.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: scripts/state.sh pull
+      - uses: actions/download-artifact@v4
+        with: { name: live-data, path: . }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "models-*", path: models_live_krn, merge-multiple: true }
+      - run: python scripts/apex_live.py predict ${{ inputs.force_trade && '--force-trade' || '' }}
+      - run: scripts/state.sh push
+      - name: Commit predictions and site data
+        run: |
+          git config user.name apex-bot && git config user.email apex-bot@users.noreply.github.com
+          git add predictions site/data
+          git diff --cached --quiet || git commit -m "Quarterly run $(date -u +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}

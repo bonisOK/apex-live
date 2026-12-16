@@ -1,0 +1,26 @@
+_target_: src.evaluators.qai_portfolio_multirun_evaluator.QaiPortfolioMultirunEvaluator
+multirun_root: saves/run_artifacts/train_qai_portfolio
+# val = used to pick the best runs; test = untouched out-of-sample period (report this);
+# all = train + val + test chained (in-sample, for reference only).
+evaluation_scopes:
+  - val
+  - test
+  - all
+checkpoint_filename: artifacts/best_checkpoint.pt
+top_strategy_count: 5
+top_holdings_per_quarter: 10
+device: auto
+write_outputs: true
+allow_incomplete_runs: false
+build_best_family_ensemble: true
+ensemble_model_families:
+  - attention
+  - bilstm
+ensemble_weighting: equal
+# Market benchmark: daily dividend-adjusted closes (Ticker, Date, Adj. Close).
+# Create/refresh with: python scripts/download_benchmark_prices.py
+# If the file is missing the evaluation still runs, just without the SPY columns.
+market_benchmark_path: data/raw/spy_daily.csv
+market_benchmark_symbol: SPY
+# Annual risk-free rate used in the Sharpe ratio (0.0 = plain return / volatility).
+risk_free_rate: 0.0

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX: quarterly portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d8; --card:#ffffff;
+          --apex:#1f5f8b; --spy:#b0603a; --pos:#2f7d4f; --neg:#b23b3b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe6; --muted:#9c9a92; --line:#2c2b28; --card:#1d1d1b;
+            --apex:#6fb0dd; --spy:#e39a72; --pos:#6cc08f; --neg:#e57c7c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 -apple-system, "Segoe UI", Inter, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:40px 22px 80px; }
+  h1 { font-size:30px; margin:0 0 4px; letter-spacing:-.01em; }
+  h2 { font-size:19px; margin:44px 0 10px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .kpi b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); font-size:14px; }
+  th { color:var(--muted); font-weight:500; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+  td.n, th.n { text-align:right; }
+  .bar { height:8px; background:var(--apex); border-radius:4px; opacity:.8; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px) { .grid2 { grid-template-columns:1fr; } }
+  details { border-bottom:1px solid var(--line); padding:6px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  .chips span { display:inline-block; margin:3px 6px 3px 0; padding:2px 8px; border-radius:999px; font-size:12.5px;
+                background:color-mix(in srgb, var(--line) 60%, transparent); }
+  .note { color:var(--muted); font-size:13.5px; }
+  canvas { max-height:340px; }
+  .empty { color:var(--muted); font-style:italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>APEX: this quarter's portfolio</h1>
+  <p class="sub" id="sub">Loading…</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Target weights</h2>
+  <p class="note">An average of 20 neural networks (10 seeds × attention and BiLSTM) trained on fundamentals, news sentiment,
+     macro, Fear &amp; Greed, price factors and Kronos price forecasts. No stock is above 5%.
+     "Agreement" = share of the 20 models that also put the stock in their own top 50.</p>
+  <div class="grid2">
+    <div class="card"><table id="weights"></table></div>
+    <div class="card"><h3 style="margin:0 0 8px;font-size:15px">Why the top picks</h3>
+      <p class="note">Push of each input group on the stock's score compared with the average stock
+         (Integrated Gradients, averaged over the 20 models).</p>
+      <div id="reasons"></div></div>
+  </div>
+
+  <h2>Paper trading vs SPY</h2>
+  <p class="note" id="papernote"></p>
+  <div class="card"><canvas id="navchart"></canvas></div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><table id="byq"></table></div>
+    <div class="card"><table id="hold"></table></div>
+  </div>
+
+  <h2>Back-test, 2016 to 2026</h2>
+  <p class="note" id="btnote"></p>
+  <div class="card"><canvas id="btchart"></canvas></div>
+  <div class="card" style="margin-top:18px"><table id="bt"></table></div>
+
+  <h2>How it works</h2>
+  <div class="card note" style="color:var(--fg)">
+    <p><b>Every quarter</b>, at the start of January, April, July and October, a GitHub Action downloads the newest prices (Yahoo),
+       company filings (SEC), macro data (FRED) and news (Finnhub, scored with FinBERT), and runs Kronos to forecast each stock's next 13 weeks.</p>
+    <p><b>Retraining on the latest data.</b> A training example is "inputs at a month end → return over the next 3 months", so a quarter
+       can only be learned from once its 3 months are over. When a new quarter's outcome is known, 20 fresh models are trained from scratch
+       on all history up to then: the 8 newest quarters pick the best training epoch, everything before is learned from. This is the exact
+       recipe that was tested in the back-test above.</p>
+    <p><b>Paper trading.</b> The first prediction was bought in full. Each quarter after that, the paper portfolio moves halfway from what
+       it holds to the new target, paying 0.10% on what it trades. A weekly run updates prices so the chart stays current.</p>
+    <p><b>Limits.</b> Back-test results include survivorship bias (today's S&amp;P 500 history list helps), Kronos was pretrained on data that
+       overlaps the back-test years, and macro data uses today's revised values. The model has beaten an equal-weight portfolio but has not
+       clearly beaten SPY on a risk-adjusted basis. This is a class project, not investment advice.</p>
+  </div>
+  <p class="note" id="foot"></p>
+</main>
+<script>
+const pct = (x, d=1) => (x==null||isNaN(x)) ? "–" : (x*100).toFixed(d)+"%";
+const sgn = (x, d=1) => (x==null||isNaN(x)) ? "–" : (x>=0?"+":"")+(x*100).toFixed(d)+"%";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const get = f => fetch("data/"+f+"?v="+Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+
+Promise.all([get("prediction.json"), get("paper.json"), get("backtest.json")]).then(([p, paper, bt]) => {
+  if (p) {
+    document.getElementById("sub").textContent =
+      `Made ${p.made_on} from inputs as of ${p.features_as_of} (prices to ${p.price_date}). `+
+      `${p.models} models, trained on outcomes known up to ${p.trained_on_outcomes_to}.`;
+    const k = [["Stocks held (≥0.5%)", p.holdings_over_0_5pct], ["Effective holdings", p.effective_holdings],
+               ["Universe", p.universe + " stocks"]];
+    if (paper) k.push(["Paper return", sgn(paper.apex_return)], ["SPY, same period", sgn(paper.spy_return)]);
+    document.getElementById("kpis").innerHTML = k.map(([a,b]) => `<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("");
+    const maxw = Math.max(...p.weights.map(w => w.weight));
+    document.getElementById("weights").innerHTML = "<tr><th>#</th><th>Ticker</th><th class=n>Weight</th><th style='width:35%'></th><th class=n>Agreement</th></tr>" +
+      p.weights.slice(0, 40).map((w,i) => `<tr><td>${i+1}</td><td><b>${w.ticker}</b></td><td class=n>${pct(w.weight,2)}</td>
+        <td><div class=bar style="width:${100*w.weight/maxw}%"></div></td><td class=n>${pct(w.models_agreeing_top50,0)}</td></tr>`).join("");
+    const R = p.reasons || {};
+    document.getElementById("reasons").innerHTML = Object.keys(R).length ? Object.entries(R).map(([t, r]) => {
+      const g = Object.entries(r.groups).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1]));
+      return `<details><summary>${t}</summary><div class=chips>${g.map(([n,v]) =>
+        `<span class="${v>=0?'pos':'neg'}">${n}: ${v>=0?'+':''}${v.toFixed(2)}</span>`).join("")}</div>
+        <div class=note>Biggest pushes up: ${r.up.map(x => x[0]).join(", ")}. Down: ${r.down.map(x => x[0]).join(", ")}.</div></details>`;
+    }).join("") : "<p class=empty>No explanations for this run.</p>";
+    document.getElementById("foot").textContent = "Paper trade note: " + p.paper;
+  }
+  if (paper) {
+    document.getElementById("papernote").textContent =
+      `Started ${paper.started}; last price ${paper.last_price_date}. Rebalances: ${paper.rebalances.join(", ")}. `+
+      `Max drawdown ${pct(paper.apex_max_drawdown)} vs SPY ${pct(paper.spy_max_drawdown)}.`;
+    new Chart(document.getElementById("navchart"), { type:"line",
+      data:{ labels:paper.nav.date, datasets:[
+        {label:"APEX paper portfolio", data:paper.nav.apex, borderColor:css("--apex"), pointRadius:0, borderWidth:2},
+        {label:"SPY", data:paper.nav.spy, borderColor:css("--spy"), pointRadius:0, borderWidth:2}]},
+      options:{ animation:false, interaction:{mode:"index", intersect:false},
+        scales:{ y:{ ticks:{ callback:v => sgn(v-1,0) } }, x:{ ticks:{ maxTicksLimit:8 } } },
+        plugins:{ tooltip:{ callbacks:{ label:c => `${c.dataset.label}: ${sgn(c.parsed.y-1)}` } } } } });
+    document.getElementById("byq").innerHTML = "<tr><th>Quarter</th><th class=n>APEX</th><th class=n>SPY</th><th class=n>Diff</th></tr>" +
+      paper.by_quarter.map(q => `<tr><td>${q.quarter}</td><td class=n>${sgn(q.apex)}</td><td class=n>${sgn(q.spy)}</td>
+        <td class="n ${q.apex>=q.spy?'pos':'neg'}">${sgn(q.apex-q.spy)}</td></tr>`).join("");
+    document.getElementById("hold").innerHTML = "<tr><th>Held now</th><th class=n>Weight (drifted)</th></tr>" +
+      paper.holdings_now.slice(0, 15).map(h => `<tr><td>${h.ticker}</td><td class=n>${pct(h.weight,2)}</td></tr>`).join("") +
+      `<tr><td colspan=2 class=note>${paper.holdings} positions in total</td></tr>`;
+  } else {
+    document.getElementById("papernote").innerHTML = "<span class=empty>No paper trades yet.</span>";
+  }
+  if (bt) {
+    document.getElementById("btnote").textContent = bt.note;
+    new Chart(document.getElementById("btchart"), { type:"line",
+      data:{ labels:bt.track.date, datasets:[
+        {label:bt.track.model_label, data:bt.track.model, borderColor:css("--apex"), pointRadius:0, borderWidth:2},
+        {label:"SPY", data:bt.track.spy, borderColor:css("--spy"), pointRadius:0, borderWidth:2},
+        {label:"Equal weight", data:bt.track.ew, borderColor:css("--muted"), pointRadius:0, borderWidth:1.5, borderDash:[4,4]}]},
+      options:{ animation:false, interaction:{mode:"index", intersect:false},
+        scales:{ y:{ type:"logarithmic", ticks:{ callback:v => v+"×" } } } } });
+    document.getElementById("bt").innerHTML = "<tr><th>Strategy</th><th class=n>Return / yr</th><th class=n>Sharpe</th><th class=n>Max drawdown</th><th>Notes</th></tr>" +
+      bt.rows.map(r => `<tr><td>${r.name}</td><td class=n>${pct(r.cagr)}</td><td class=n>${r.sharpe.toFixed(2)}</td>
+        <td class=n>${pct(r.mdd)}</td><td class=note>${r.note||""}</td></tr>`).join("");
+  }
+});
+</script>
+</body>
+</html>

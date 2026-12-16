@@ -1,0 +1,10 @@
+_target_: src.losses.qai_portfolio_growth.QaiPortfolioGrowthLoss
+use_log_growth: true
+risk_penalty: 0.0
+concentration_penalty: 0.0
+eps: 1.0e-8
+# Optional extras (0 = off): ListNet ranking loss on next-period returns, and a
+# mean-variance penalty on the batch variance of portfolio returns.
+rank_loss_weight: 0.0
+rank_temperature: 1.0
+variance_penalty: 0.0

@@ -1,0 +1,33 @@
+name: Weekly paper-trading update
+on:
+  schedule:
+    - cron: "0 1 * * 6"   # Saturday 01:00 UTC, after the US Friday close
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: apex
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python scripts/apex_live.py track
+      - name: Commit the updated record
+        run: |
+          git config user.name apex-bot && git config user.email apex-bot@users.noreply.github.com
+          git add predictions/paper site/data
+          git diff --cached --quiet || git commit -m "Weekly paper-trading update $(date -u +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

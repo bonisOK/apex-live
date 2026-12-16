@@ -1,0 +1,10 @@
+# @package _global_
+
+defaults:
+  - qai_portfolio_multirun_eval
+  - override /data: qai_portfolio_datamodule_quarterly
+
+name: qai_portfolio_multirun_eval_quarterly
+run_dir: outputs/qai_portfolio_multirun_evaluation_quarterly
+evaluator:
+  multirun_root: saves/run_artifacts/train_qai_portfolio_quarterly

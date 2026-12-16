@@ -1,0 +1,8 @@
+# @package _global_
+
+# Same sweep as qai_portfolio_train, but with quarterly rebalancing data.
+defaults:
+  - qai_portfolio_train
+  - override /data: qai_portfolio_datamodule_quarterly
+
+name: qai_portfolio_train_quarterly
