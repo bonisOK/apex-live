@@ -34,10 +34,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: scripts/state.sh pull
+      - run: bash scripts/state.sh pull
       - id: prep
         run: python scripts/apex_live.py prepare ${{ inputs.retrain && '--retrain' || '' }}
-      - run: scripts/state.sh push
+      - run: bash scripts/state.sh push
       - uses: actions/upload-artifact@v4
         with:
           name: live-data
@@ -91,7 +91,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: scripts/state.sh pull
+      - run: bash scripts/state.sh pull
       - uses: actions/download-artifact@v4
         with:
           name: live-data
@@ -103,13 +103,13 @@ jobs:
           path: models_live_krn
           merge-multiple: true
       - run: python scripts/apex_live.py predict ${{ inputs.force_trade && '--force-trade' || '' }}
-      - run: scripts/state.sh push
+      - run: bash scripts/state.sh push
       - name: Commit predictions and site data
         run: |
           git config user.name apex-bot && git config user.email apex-bot@users.noreply.github.com
           git add predictions site/data
           git diff --cached --quiet || git commit -m "Quarterly run $(date -u +%F)"
-          git push
+          git pull --rebase -q && git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

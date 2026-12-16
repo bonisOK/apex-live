@@ -26,7 +26,7 @@ jobs:
           git config user.name apex-bot && git config user.email apex-bot@users.noreply.github.com
           git add predictions/paper site/data
           git diff --cached --quiet || git commit -m "Weekly paper-trading update $(date -u +%F)"
-          git push
+          git pull --rebase -q && git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
