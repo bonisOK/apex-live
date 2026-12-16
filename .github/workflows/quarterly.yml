@@ -48,7 +48,10 @@ jobs:
             data/raw/free/us-shareprices-daily.csv
       - if: failure()
         uses: actions/upload-artifact@v4
-        with: { name: log-prepare, path: logs_apex_live.log, retention-days: 7 }
+        with:
+          name: log-prepare
+          path: logs_apex_live.log
+          retention-days: 7
 
   train:
     needs: prepare
@@ -63,7 +66,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v4
-        with: { name: live-data, path: . }
+        with:
+          name: live-data
+          path: data
       - run: python scripts/apex_live.py train --part ${{ matrix.part }}/5 ${{ inputs.retrain && '--force' || '' }}
       - uses: actions/upload-artifact@v4
         with:
@@ -73,7 +78,10 @@ jobs:
           include-hidden-files: true
       - if: failure()
         uses: actions/upload-artifact@v4
-        with: { name: log-train-${{ matrix.part }}, path: logs_apex_live.log, retention-days: 7 }
+        with:
+          name: log-train-${{ matrix.part }}
+          path: logs_apex_live.log
+          retention-days: 7
 
   predict:
     needs: [prepare, train]
@@ -85,10 +93,15 @@ jobs:
       - uses: ./.github/actions/setup
       - run: scripts/state.sh pull
       - uses: actions/download-artifact@v4
-        with: { name: live-data, path: . }
+        with:
+          name: live-data
+          path: data
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { pattern: "models-*", path: models_live_krn, merge-multiple: true }
+        with:
+          pattern: "models-*"
+          path: models_live_krn
+          merge-multiple: true
       - run: python scripts/apex_live.py predict ${{ inputs.force_trade && '--force-trade' || '' }}
       - run: scripts/state.sh push
       - name: Commit predictions and site data
@@ -98,7 +111,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Quarterly run $(date -u +%F)"
           git push
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with:
+          path: site
       - id: deploy
         uses: actions/deploy-pages@v4
     environment:
