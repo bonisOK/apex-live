@@ -1,0 +1,1225 @@
+{
+ "made_on": "2026-12-16",
+ "features_as_of": "2026-11-30",
+ "price_date": "2026-12-15",
+ "trained_on_outcomes_to": "2026-06-30",
+ "models": 20,
+ "universe": 442,
+ "holdings_over_0_5pct": 44,
+ "effective_holdings": 38.2,
+ "paper": "first paper trade on 2026-12-15: bought the full target",
+ "weights": [
+  {
+   "ticker": "ENPH",
+   "weight": 0.05,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "TTD",
+   "weight": 0.04845784460564447,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "INTC",
+   "weight": 0.04715666812744711,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "BLDR",
+   "weight": 0.04397040086656943,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "COIN",
+   "weight": 0.04057979550945556,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "NCLH",
+   "weight": 0.03756588136792378,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "SWKS",
+   "weight": 0.03725215241140113,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "APTV",
+   "weight": 0.03467020713921133,
+   "models_agreeing_top50": 0.9
+  },
+  {
+   "ticker": "SMCI",
+   "weight": 0.03376163972098778,
+   "models_agreeing_top50": 0.8
+  },
+  {
+   "ticker": "MRNA",
+   "weight": 0.03341134264269487,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "QCOM",
+   "weight": 0.030826331366010856,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "CHTR",
+   "weight": 0.027687991185732577,
+   "models_agreeing_top50": 0.85
+  },
+  {
+   "ticker": "NOW",
+   "weight": 0.02742461337544414,
+   "models_agreeing_top50": 0.75
+  },
+  {
+   "ticker": "WDAY",
+   "weight": 0.02731571329980893,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "AKAM",
+   "weight": 0.02621229877674149,
+   "models_agreeing_top50": 0.85
+  },
+  {
+   "ticker": "LULU",
+   "weight": 0.02509960413173266,
+   "models_agreeing_top50": 0.8
+  },
+  {
+   "ticker": "KLAC",
+   "weight": 0.024615037330148547,
+   "models_agreeing_top50": 0.85
+  },
+  {
+   "ticker": "NXPI",
+   "weight": 0.022145020816061452,
+   "models_agreeing_top50": 1.0
+  },
+  {
+   "ticker": "AMD",
+   "weight": 0.021230138510918605,
+   "models_agreeing_top50": 0.75
+  },
+  {
+   "ticker": "EPAM",
+   "weight": 0.019536278328694003,
+   "models_agreeing_top50": 0.8
+  },
+  {
+   "ticker": "MCHP",
+   "weight": 0.016733528482083634,
+   "models_agreeing_top50": 0.95
+  },
+  {
+   "ticker": "CSGP",
+   "weight": 0.014715744831740612,
+   "models_agreeing_top50": 0.6
+  },
+  {
+   "ticker": "INCY",
+   "weight": 0.014239726640374381,
+   "models_agreeing_top50": 0.7
+  },
+  {
+   "ticker": "ON",
+   "weight": 0.013867471147666757,
+   "models_agreeing_top50": 0.75
+  },
+  {
+   "ticker": "GRMN",
+   "weight": 0.012545321556559817,
+   "models_agreeing_top50": 0.55
+  },
+  {
+   "ticker": "MRK",
+   "weight": 0.012502599032585101,
+   "models_agreeing_top50": 0.9
+  },
+  {
+   "ticker": "UAL",
+   "weight": 0.012042096540772805,
+   "models_agreeing_top50": 0.6
+  },
+  {
+   "ticker": "DECK",
+   "weight": 0.01151663506147209,
+   "models_agreeing_top50": 0.6
+  },
+  {
+   "ticker": "SW",
+   "weight": 0.01102689169478333,
+   "models_agreeing_top50": 0.65
+  },
+  {
+   "ticker": "REGN",
+   "weight": 0.010348198103470825,
+   "models_agreeing_top50": 0.7
+  },
+  {
+   "ticker": "CRWD",
+   "weight": 0.010136575680671545,
+   "models_agreeing_top50": 0.55
+  },
+  {
+   "ticker": "XYZ",
+   "weight": 0.009269807999312315,
+   "models_agreeing_top50": 0.6
+  },
+  {
+   "ticker": "PODD",
+   "weight": 0.008783264063363251,
+   "models_agreeing_top50": 0.7
+  },
+  {
+   "ticker": "LKQ",
+   "weight": 0.008688106891013257,
+   "models_agreeing_top50": 0.55
+  },
+  {
+   "ticker": "META",
+   "weight": 0.007889329678761952,
+   "models_agreeing_top50": 0.55
+  },
+  {
+   "ticker": "ORCL",
+   "weight": 0.007202498019525375,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "ARE",
+   "weight": 0.007180406178865172,
+   "models_agreeing_top50": 0.45
+  },
+  {
+   "ticker": "BIIB",
+   "weight": 0.007171951340239399,
+   "models_agreeing_top50": 0.8
+  },
+  {
+   "ticker": "MGM",
+   "weight": 0.007102831879823504,
+   "models_agreeing_top50": 0.7
+  },
+  {
+   "ticker": "DDOG",
+   "weight": 0.006991048677624961,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "AXON",
+   "weight": 0.006786451659828466,
+   "models_agreeing_top50": 0.55
+  },
+  {
+   "ticker": "GILD",
+   "weight": 0.006183982243241405,
+   "models_agreeing_top50": 0.65
+  },
+  {
+   "ticker": "IT",
+   "weight": 0.006169502229928668,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "GM",
+   "weight": 0.005715029111531341,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "JBHT",
+   "weight": 0.004946018548207775,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "CHRW",
+   "weight": 0.004919163483888733,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "CTVA",
+   "weight": 0.004847855086606307,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "FCX",
+   "weight": 0.004635191845787157,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "MOH",
+   "weight": 0.0045192057168557545,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "WYNN",
+   "weight": 0.00448046731923231,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "DELL",
+   "weight": 0.003772050932373451,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "BKNG",
+   "weight": 0.0033851302157955425,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "HPE",
+   "weight": 0.003284704106324793,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "HII",
+   "weight": 0.003267545771070293,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "MHK",
+   "weight": 0.0031391430703778724,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "TDG",
+   "weight": 0.00302474825936031,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "AMAT",
+   "weight": 0.0029884196983489845,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "MAS",
+   "weight": 0.0029723437018690686,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "ZTS",
+   "weight": 0.00285572006606893,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "APA",
+   "weight": 0.002854978990576073,
+   "models_agreeing_top50": 0.6
+  },
+  {
+   "ticker": "NTAP",
+   "weight": 0.0027895140563630686,
+   "models_agreeing_top50": 0.5
+  },
+  {
+   "ticker": "LLY",
+   "weight": 0.0026391706692186203,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "WDC",
+   "weight": 0.0025100838091240752,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "GLW",
+   "weight": 0.0021151512197249054,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "INTU",
+   "weight": 0.002005821707519865,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "DVA",
+   "weight": 0.0019043788060839402,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "VRSN",
+   "weight": 0.0018700621355749402,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "FICO",
+   "weight": 0.0018105515808294853,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "ZBRA",
+   "weight": 0.0016368940566500877,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "BMY",
+   "weight": 0.0015688403733594243,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "NKE",
+   "weight": 0.0015502174984505647,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "STX",
+   "weight": 0.0015021635229603525,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "LEN",
+   "weight": 0.0013583269979100916,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "CPRT",
+   "weight": 0.00124409733686072,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "LUV",
+   "weight": 0.0011998684025829292,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "BBY",
+   "weight": 0.0011951536975588128,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "ALGN",
+   "weight": 0.0011946877553816076,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "EXPD",
+   "weight": 0.0009744367715853524,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "DHI",
+   "weight": 0.0009514500770191155,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "TRMB",
+   "weight": 0.0009022418012215689,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "VRTX",
+   "weight": 0.0008977863676517523,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "MOS",
+   "weight": 0.0008924979530983059,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "HAL",
+   "weight": 0.0008580865779465298,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "MTCH",
+   "weight": 0.0008465362270991788,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "DAL",
+   "weight": 0.0008427026134837475,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "ABNB",
+   "weight": 0.0008423564516860141,
+   "models_agreeing_top50": 0.2
+  },
+  {
+   "ticker": "POOL",
+   "weight": 0.0008150978429531724,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "FFIV",
+   "weight": 0.0006909314255549817,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "F",
+   "weight": 0.0006617205832468835,
+   "models_agreeing_top50": 0.35
+  },
+  {
+   "ticker": "KKR",
+   "weight": 0.0006340239655412024,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "VST",
+   "weight": 0.0006108113560820375,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "ANET",
+   "weight": 0.0006078643155479643,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "BAX",
+   "weight": 0.0005837640250097734,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "CRM",
+   "weight": 0.00046905218087001126,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "GNRC",
+   "weight": 0.0004035173553304261,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "LRCX",
+   "weight": 0.0003959613652338588,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "ALB",
+   "weight": 0.0003894348216021481,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "CBRE",
+   "weight": 0.00038392229994144286,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "IP",
+   "weight": 0.0003235377682986443,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "CDW",
+   "weight": 0.00028883510639153147,
+   "models_agreeing_top50": 0.25
+  },
+  {
+   "ticker": "SYF",
+   "weight": 0.00020683370061516264,
+   "models_agreeing_top50": 0.15
+  },
+  {
+   "ticker": "PHM",
+   "weight": 0.00019857315521203093,
+   "models_agreeing_top50": 0.05
+  },
+  {
+   "ticker": "CF",
+   "weight": 0.0001791720431516885,
+   "models_agreeing_top50": 0.1
+  },
+  {
+   "ticker": "MCD",
+   "weight": 0.00015638863699968643,
+   "models_agreeing_top50": 0.4
+  },
+  {
+   "ticker": "ADSK",
+   "weight": 0.00014876539436045806,
+   "models_agreeing_top50": 0.3
+  },
+  {
+   "ticker": "CNC",
+   "weight": 0.00012806912049978522,
+   "models_agreeing_top50": 0.15
+  }
+ ],
+ "reasons": {
+  "ENPH": {
+   "groups": {
+    "Price / technical (px_*)": 10.195,
+    "Fundamentals (SEC filings)": 4.787,
+    "News (Finnhub + FinBERT)": -0.231,
+    "Macro / economy (econ_*)": -3.406,
+    "Fear & Greed (fg_*)": -0.007,
+    "Kronos price forecast (tfm_krn_*)": 4.803
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     6.145
+    ],
+    [
+     "rd_intensity",
+     3.201
+    ],
+    [
+     "px_beta_1y",
+     3.064
+    ]
+   ],
+   "down": [
+    [
+     "econ_federal_funds_rate",
+     -1.971
+    ],
+    [
+     "px_mom_12_1",
+     -1.582
+    ]
+   ]
+  },
+  "TTD": {
+   "groups": {
+    "Price / technical (px_*)": 4.466,
+    "Fundamentals (SEC filings)": 6.117,
+    "News (Finnhub + FinBERT)": 0.387,
+    "Macro / economy (econ_*)": -3.224,
+    "Fear & Greed (fg_*)": -0.459,
+    "Kronos price forecast (tfm_krn_*)": 7.249
+   },
+   "up": [
+    [
+     "rd_intensity",
+     7.049
+    ],
+    [
+     "px_vol_3m",
+     4.821
+    ],
+    [
+     "tfm_krn_range_3m",
+     3.573
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -4.68
+    ],
+    [
+     "econ_federal_funds_rate",
+     -2.213
+    ]
+   ]
+  },
+  "INTC": {
+   "groups": {
+    "Price / technical (px_*)": 9.394,
+    "Fundamentals (SEC filings)": 6.612,
+    "News (Finnhub + FinBERT)": 0.905,
+    "Macro / economy (econ_*)": 0.332,
+    "Fear & Greed (fg_*)": -0.352,
+    "Kronos price forecast (tfm_krn_*)": -3.235
+   },
+   "up": [
+    [
+     "rd_intensity",
+     10.043
+    ],
+    [
+     "px_vol_3m",
+     4.367
+    ],
+    [
+     "px_mom_12_1",
+     3.455
+    ]
+   ],
+   "down": [
+    [
+     "log_market_cap",
+     -2.835
+    ],
+    [
+     "tfm_krn_ret_1m",
+     -1.86
+    ]
+   ]
+  },
+  "BLDR": {
+   "groups": {
+    "Price / technical (px_*)": 8.291,
+    "Fundamentals (SEC filings)": 3.094,
+    "News (Finnhub + FinBERT)": -0.138,
+    "Macro / economy (econ_*)": -6.106,
+    "Fear & Greed (fg_*)": -0.211,
+    "Kronos price forecast (tfm_krn_*)": 8.49
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     4.982
+    ],
+    [
+     "px_beta_1y",
+     4.733
+    ],
+    [
+     "tfm_krn_range_3m",
+     4.438
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -4.501
+    ],
+    [
+     "econ_federal_funds_rate",
+     -4.111
+    ]
+   ]
+  },
+  "COIN": {
+   "groups": {
+    "Price / technical (px_*)": 5.585,
+    "Fundamentals (SEC filings)": 3.31,
+    "News (Finnhub + FinBERT)": 2.803,
+    "Macro / economy (econ_*)": -2.587,
+    "Fear & Greed (fg_*)": 0.132,
+    "Kronos price forecast (tfm_krn_*)": 3.648
+   },
+   "up": [
+    [
+     "rd_intensity",
+     10.814
+    ],
+    [
+     "px_vol_3m",
+     6.397
+    ],
+    [
+     "px_beta_1y",
+     2.704
+    ]
+   ],
+   "down": [
+    [
+     "ps_ratio",
+     -3.863
+    ],
+    [
+     "px_mom_12_1",
+     -3.305
+    ]
+   ]
+  },
+  "NCLH": {
+   "groups": {
+    "Price / technical (px_*)": 7.581,
+    "Fundamentals (SEC filings)": 6.745,
+    "News (Finnhub + FinBERT)": -3.017,
+    "Macro / economy (econ_*)": -0.931,
+    "Fear & Greed (fg_*)": -0.434,
+    "Kronos price forecast (tfm_krn_*)": 2.548
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     4.595
+    ],
+    [
+     "px_beta_1y",
+     4.483
+    ],
+    [
+     "capex_to_sales",
+     3.777
+    ]
+   ],
+   "down": [
+    [
+     "current_ratio",
+     -3.137
+    ],
+    [
+     "px_mom_12_1",
+     -2.431
+    ]
+   ]
+  },
+  "SWKS": {
+   "groups": {
+    "Price / technical (px_*)": 3.702,
+    "Fundamentals (SEC filings)": 9.4,
+    "News (Finnhub + FinBERT)": 1.697,
+    "Macro / economy (econ_*)": -4.799,
+    "Fear & Greed (fg_*)": -0.513,
+    "Kronos price forecast (tfm_krn_*)": 2.908
+   },
+   "up": [
+    [
+     "rd_intensity",
+     11.915
+    ],
+    [
+     "px_vol_3m",
+     5.073
+    ],
+    [
+     "px_beta_1y",
+     3.704
+    ]
+   ],
+   "down": [
+    [
+     "econ_mortgage_30y_fixed_average",
+     -2.735
+    ],
+    [
+     "px_mom_12_1",
+     -2.713
+    ]
+   ]
+  },
+  "APTV": {
+   "groups": {
+    "Price / technical (px_*)": 7.261,
+    "Fundamentals (SEC filings)": 5.815,
+    "News (Finnhub + FinBERT)": -0.679,
+    "Macro / economy (econ_*)": -4.164,
+    "Fear & Greed (fg_*)": -0.03,
+    "Kronos price forecast (tfm_krn_*)": 3.471
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     3.367
+    ],
+    [
+     "px_beta_1y",
+     2.887
+    ],
+    [
+     "px_ret_3m",
+     1.967
+    ]
+   ],
+   "down": [
+    [
+     "econ_federal_funds_rate",
+     -3.181
+    ],
+    [
+     "px_mom_12_1",
+     -1.685
+    ]
+   ]
+  },
+  "SMCI": {
+   "groups": {
+    "Price / technical (px_*)": 13.133,
+    "Fundamentals (SEC filings)": -5.986,
+    "News (Finnhub + FinBERT)": 0.273,
+    "Macro / economy (econ_*)": -2.3,
+    "Fear & Greed (fg_*)": -0.214,
+    "Kronos price forecast (tfm_krn_*)": 5.299
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     10.763
+    ],
+    [
+     "px_beta_1y",
+     3.695
+    ],
+    [
+     "current_ratio",
+     3.097
+    ]
+   ],
+   "down": [
+    [
+     "rd_intensity",
+     -8.271
+    ],
+    [
+     "econ_federal_funds_rate",
+     -2.919
+    ]
+   ]
+  },
+  "MRNA": {
+   "groups": {
+    "Price / technical (px_*)": 9.531,
+    "Fundamentals (SEC filings)": 2.574,
+    "News (Finnhub + FinBERT)": 2.765,
+    "Macro / economy (econ_*)": -2.132,
+    "Fear & Greed (fg_*)": -0.169,
+    "Kronos price forecast (tfm_krn_*)": 0.142
+   },
+   "up": [
+    [
+     "rd_intensity",
+     17.396
+    ],
+    [
+     "px_vol_3m",
+     6.211
+    ],
+    [
+     "px_mom_12_1",
+     3.926
+    ]
+   ],
+   "down": [
+    [
+     "revenue_growth_yoy",
+     -4.773
+    ],
+    [
+     "ebitda_ev",
+     -4.736
+    ]
+   ]
+  },
+  "QCOM": {
+   "groups": {
+    "Price / technical (px_*)": 5.896,
+    "Fundamentals (SEC filings)": 4.347,
+    "News (Finnhub + FinBERT)": 2.069,
+    "Macro / economy (econ_*)": 0.072,
+    "Fear & Greed (fg_*)": -0.515,
+    "Kronos price forecast (tfm_krn_*)": 0.131
+   },
+   "up": [
+    [
+     "rd_intensity",
+     13.18
+    ],
+    [
+     "px_vol_3m",
+     4.068
+    ],
+    [
+     "px_beta_1y",
+     2.783
+    ]
+   ],
+   "down": [
+    [
+     "log_market_cap",
+     -4.435
+    ],
+    [
+     "altman_zscore",
+     -3.609
+    ]
+   ]
+  },
+  "CHTR": {
+   "groups": {
+    "Price / technical (px_*)": 3.185,
+    "Fundamentals (SEC filings)": 1.893,
+    "News (Finnhub + FinBERT)": -2.341,
+    "Macro / economy (econ_*)": -1.253,
+    "Fear & Greed (fg_*)": -0.083,
+    "Kronos price forecast (tfm_krn_*)": 8.323
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     4.209
+    ],
+    [
+     "tfm_krn_range_3m",
+     4.182
+    ],
+    [
+     "capex_to_sales",
+     3.152
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -4.402
+    ],
+    [
+     "econ_federal_funds_rate",
+     -2.79
+    ]
+   ]
+  },
+  "NOW": {
+   "groups": {
+    "Price / technical (px_*)": 2.14,
+    "Fundamentals (SEC filings)": 4.125,
+    "News (Finnhub + FinBERT)": 1.706,
+    "Macro / economy (econ_*)": -1.774,
+    "Fear & Greed (fg_*)": -0.345,
+    "Kronos price forecast (tfm_krn_*)": 4.095
+   },
+   "up": [
+    [
+     "rd_intensity",
+     11.595
+    ],
+    [
+     "px_vol_3m",
+     5.971
+    ],
+    [
+     "tfm_krn_ret_1m",
+     2.102
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -4.262
+    ],
+    [
+     "current_ratio",
+     -1.936
+    ]
+   ]
+  },
+  "WDAY": {
+   "groups": {
+    "Price / technical (px_*)": -1.105,
+    "Fundamentals (SEC filings)": 10.377,
+    "News (Finnhub + FinBERT)": 2.462,
+    "Macro / economy (econ_*)": -3.912,
+    "Fear & Greed (fg_*)": -0.587,
+    "Kronos price forecast (tfm_krn_*)": 4.131
+   },
+   "up": [
+    [
+     "rd_intensity",
+     16.496
+    ],
+    [
+     "px_vol_3m",
+     5.84
+    ],
+    [
+     "tfm_krn_ret_1m",
+     2.965
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -5.588
+    ],
+    [
+     "econ_mortgage_30y_fixed_average",
+     -2.194
+    ]
+   ]
+  },
+  "AKAM": {
+   "groups": {
+    "Price / technical (px_*)": 7.97,
+    "Fundamentals (SEC filings)": 6.587,
+    "News (Finnhub + FinBERT)": -0.48,
+    "Macro / economy (econ_*)": -2.14,
+    "Fear & Greed (fg_*)": -0.824,
+    "Kronos price forecast (tfm_krn_*)": -0.623
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     5.684
+    ],
+    [
+     "rd_intensity",
+     5.179
+    ],
+    [
+     "capex_to_sales",
+     1.786
+    ]
+   ],
+   "down": [
+    [
+     "econ_federal_funds_rate",
+     -1.945
+    ],
+    [
+     "asset_turnover",
+     -1.532
+    ]
+   ]
+  },
+  "LULU": {
+   "groups": {
+    "Price / technical (px_*)": 5.324,
+    "Fundamentals (SEC filings)": -0.08,
+    "News (Finnhub + FinBERT)": -0.639,
+    "Macro / economy (econ_*)": -3.052,
+    "Fear & Greed (fg_*)": -0.442,
+    "Kronos price forecast (tfm_krn_*)": 8.618
+   },
+   "up": [
+    [
+     "tfm_krn_ret_1m",
+     4.263
+    ],
+    [
+     "tfm_krn_range_3m",
+     4.115
+    ],
+    [
+     "px_beta_1y",
+     3.148
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -5.234
+    ],
+    [
+     "econ_federal_funds_rate",
+     -3.117
+    ]
+   ]
+  },
+  "KLAC": {
+   "groups": {
+    "Price / technical (px_*)": 13.737,
+    "Fundamentals (SEC filings)": 3.148,
+    "News (Finnhub + FinBERT)": -2.418,
+    "Macro / economy (econ_*)": 4.969,
+    "Fear & Greed (fg_*)": -0.275,
+    "Kronos price forecast (tfm_krn_*)": -8.126
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     5.391
+    ],
+    [
+     "px_mom_12_1",
+     5.337
+    ],
+    [
+     "rd_intensity",
+     3.542
+    ]
+   ],
+   "down": [
+    [
+     "net_margin",
+     -5.606
+    ],
+    [
+     "tfm_krn_ret_1m",
+     -3.702
+    ]
+   ]
+  },
+  "NXPI": {
+   "groups": {
+    "Price / technical (px_*)": 7.455,
+    "Fundamentals (SEC filings)": 5.066,
+    "News (Finnhub + FinBERT)": 1.144,
+    "Macro / economy (econ_*)": -1.327,
+    "Fear & Greed (fg_*)": -1.048,
+    "Kronos price forecast (tfm_krn_*)": -0.434
+   },
+   "up": [
+    [
+     "rd_intensity",
+     12.831
+    ],
+    [
+     "px_vol_3m",
+     4.052
+    ],
+    [
+     "px_beta_1y",
+     3.675
+    ]
+   ],
+   "down": [
+    [
+     "log_market_cap",
+     -2.29
+    ],
+    [
+     "econ_mortgage_30y_fixed_average",
+     -1.681
+    ]
+   ]
+  },
+  "AMD": {
+   "groups": {
+    "Price / technical (px_*)": 10.27,
+    "Fundamentals (SEC filings)": 1.42,
+    "News (Finnhub + FinBERT)": 1.008,
+    "Macro / economy (econ_*)": 1.989,
+    "Fear & Greed (fg_*)": -0.65,
+    "Kronos price forecast (tfm_krn_*)": -5.472
+   },
+   "up": [
+    [
+     "rd_intensity",
+     12.279
+    ],
+    [
+     "px_mom_12_1",
+     5.673
+    ],
+    [
+     "px_vol_3m",
+     4.028
+    ]
+   ],
+   "down": [
+    [
+     "ps_ratio",
+     -7.067
+    ],
+    [
+     "log_market_cap",
+     -3.691
+    ]
+   ]
+  },
+  "EPAM": {
+   "groups": {
+    "Price / technical (px_*)": 2.951,
+    "Fundamentals (SEC filings)": 5.317,
+    "News (Finnhub + FinBERT)": 0.546,
+    "Macro / economy (econ_*)": -5.502,
+    "Fear & Greed (fg_*)": -0.851,
+    "Kronos price forecast (tfm_krn_*)": 6.247
+   },
+   "up": [
+    [
+     "px_vol_3m",
+     5.281
+    ],
+    [
+     "tfm_krn_ret_1m",
+     3.412
+    ],
+    [
+     "tfm_krn_range_3m",
+     2.975
+    ]
+   ],
+   "down": [
+    [
+     "px_mom_12_1",
+     -4.328
+    ],
+    [
+     "econ_federal_funds_rate",
+     -3.882
+    ]
+   ]
+  }
+ }
+}
