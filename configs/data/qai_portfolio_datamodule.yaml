@@ -1,0 +1,19 @@
+_target_: src.datamodules.qai_portfolio_datamodule.QaiPortfolioDataModule
+train_path: data/preprocessed/train.csv
+val_path: data/preprocessed/val.csv
+test_path: data/preprocessed/test.csv
+price_history_path: data/raw/us-shareprices-daily.csv
+sequence_length: 16
+feature_columns: null
+exclude_columns:
+  - split
+  - window_ready
+  - horizon_target_ready
+  - ticker_history_index
+horizons: [1]
+target_horizon: 1
+target_frequency: daily
+price_field: Adj. Close
+flat_return_threshold: 0.02
+batch_size: 8
+num_workers: 0

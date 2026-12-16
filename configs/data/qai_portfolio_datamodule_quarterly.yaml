@@ -1,0 +1,15 @@
+# Quarterly rebalancing: train on monthly samples with a 3-month target, evaluate on
+# non-overlapping quarter-end rebalances. Expects output of experiment=qai_preprocess_quarterly.
+defaults:
+  - qai_portfolio_datamodule
+  - _self_
+
+train_path: data/preprocessed_quarterly/train.csv
+val_path: data/preprocessed_quarterly/val.csv
+test_path: data/preprocessed_quarterly/test.csv
+sequence_length: 12
+horizons: [3]
+target_horizon: 3
+target_frequency: monthly
+eval_rebalance_months: [3, 6, 9, 12]
+purge_target_overlap_splits: [train]

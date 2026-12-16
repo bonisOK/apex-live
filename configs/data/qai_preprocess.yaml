@@ -1,0 +1,50 @@
+inputs:
+  fundamental_path: "${paths.cleaned_data_dir}/fundamental.csv"
+  story_path: "${paths.cleaned_data_dir}/story.csv"
+  economics_path: "${paths.cleaned_data_dir}/economics.csv"
+  technical_path: "${paths.cleaned_data_dir}/technical.csv"
+  # Optional extras (null = off). See MODEL_INPUTS_REVIEW.md.
+  price_history_path: null   # daily prices -> momentum, 52w-high, volatility, beta features
+  sentiment_path: null       # Fear & Greed file from scripts/build_fear_greed.py
+  industry_path: null        # industry trend inputs from scripts/build_industry_features.py
+  narrative_path: null       # company story inputs from scripts/build_narrative_features.py
+  timesfm_path: null         # TimesFM zero-shot forecast inputs from scripts/build_timesfm_features.py
+
+outputs:
+  preprocessed_filename: "qai_preprocessed.csv"
+  train_filename: "train.csv"
+  val_filename: "val.csv"
+  test_filename: "test.csv"
+  metadata_filename: "qai_preprocess_metadata.json"
+
+ticker_column: "ticker"
+date_column: "date"
+sequence_length: 16
+resample_frequency: "daily"
+time_horizon: 180
+time_horizontal: null
+train_ratio: 0.7
+val_ratio: 0.15
+test_ratio: 0.15
+fill_story_missing_with_zero: true
+fill_fmp_missing_with_zero: false
+min_sequence_points: null
+# "legacy" = original v4 inputs; "v2" = cleaned-up inputs (MODEL_INPUTS_REVIEW.md).
+feature_set: "legacy"
+# v2 only: 4 quarterly news features (log count, mean sentiment, bullish share, has_news).
+news_features: true
+# Clip each feature to the train split's [q, 1-q] quantiles before z-scoring (0 = off).
+winsorize_quantile: 0.0
+# How stale (days) a daily price/sentiment value may be when attached to a row's date.
+asof_tolerance_days: 10
+# How stale (days) a month-end industry row may be when attached to a row's date.
+industry_tolerance_days: 40
+# Walk-forward folds: fixed quarter-end split dates (null = use the ratios above).
+split_train_end: null
+split_val_end: null
+# "zscore" (default) or "cs_rank" (within-month percentile ranks for stock-specific inputs).
+feature_scaling: zscore
+# Company story inputs: which groups to use (ev = 8-K events, fs = filing change,
+# sc = LLM story card, nc = news in context) and an optional placebo shuffle seed.
+narrative_groups: [ev, fs, sc, nc]
+narrative_shuffle_seed: null

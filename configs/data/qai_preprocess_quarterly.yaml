@@ -1,0 +1,23 @@
+# Quarterly-rebalancing variant of qai_preprocess.yaml.
+# Rows are expanded to month ends so training gets one sample per month; the datamodule
+# then evaluates only on quarter-end months (see qai_portfolio_datamodule_quarterly.yaml).
+defaults:
+  - qai_preprocess
+  - _self_
+
+resample_frequency: "monthly"
+sequence_length: 12        # 12 months of history per sample
+time_horizon: 3            # target = price 3 months ahead
+# Quarterly results are published ~30-45 days after the period end. Shifting availability by
+# 45 days means a quarter-end rebalance only uses the previous quarter's fundamentals and macro.
+fundamental_publish_lag_days: 45
+economics_publish_lag_days: 45
+
+# Cleaned-up inputs and Fear & Greed (MODEL_INPUTS_REVIEW.md). Both extra files are optional:
+# if one is missing, preprocessing logs a warning and continues without it.
+feature_set: "v2"
+winsorize_quantile: 0.01
+inputs:
+  price_history_path: "${paths.raw_data_dir}/us-shareprices-daily.csv"
+  sentiment_path: "${paths.cleaned_data_dir}/sentiment.csv"
+  timesfm_path: "${paths.cleaned_data_dir}/timesfm.csv"
