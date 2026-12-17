@@ -3,7 +3,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ["site/index.html"]
+    paths: ["site/index.html", ".github/workflows/site.yml"]
   workflow_dispatch:
 permissions:
   contents: read
